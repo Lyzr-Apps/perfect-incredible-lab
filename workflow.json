@@ -1,0 +1,63 @@
+{
+  "version": "1.0",
+  "updated_at": "2025-12-10T00:00:00.000Z",
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input",
+        "type": "input",
+        "label": "User Message",
+        "nodeCategory": "input",
+        "description": "User types a message in the chat interface",
+        "position": { "x": 100, "y": 200 }
+      },
+      {
+        "id": "chat_agent",
+        "type": "agent",
+        "label": "Chat Assistant Agent",
+        "nodeCategory": "agent",
+        "description": "Processes user query and generates helpful response",
+        "position": { "x": 500, "y": 200 }
+      },
+      {
+        "id": "output",
+        "type": "end",
+        "label": "Chat Response",
+        "nodeCategory": "end",
+        "description": "Response displayed in chat interface",
+        "position": { "x": 900, "y": 200 }
+      }
+    ],
+    "edges": [
+      { "source": "input", "target": "chat_agent", "label": "User query" },
+      { "source": "chat_agent", "target": "output", "label": "AI response" }
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "6939753ba7a2106e9680d3dc",
+      "node_id": "chat_agent",
+      "name": "Chat Assistant Agent",
+      "description": "Engages in helpful conversations with users, answers questions, provides assistance, and maintains context across the conversation using memory",
+      "agent_role": "Helpful AI Assistant",
+      "agent_goal": "Provide helpful, accurate, and contextual responses to user queries while maintaining a friendly and professional tone throughout the conversation",
+      "provider_id": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "features": [
+        {
+          "type": "MEMORY",
+          "config": { "max_messages_context_count": 10 },
+          "priority": 0
+        }
+      ],
+      "has_knowledge_base": false,
+      "rag_id": null,
+      "rag_name": null,
+      "position": { "x": 500, "y": 200 },
+      "created_at": "2025-12-10T00:00:00.000Z"
+    }
+  ],
+  "knowledge_bases": []
+}
